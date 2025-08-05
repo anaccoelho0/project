@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre Nós - Confeitaria Doce Sabor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/weather.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-birthday-cake"></i>
+                    <span>Doce Sabor</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Início</a></li>
+                    <li><a href="sobrenos.html" class="nav-link active">Sobre Nós</a></li>
+                    <li><a href="index.html#contato" class="nav-link">Contato</a></li>
+                    <li><a href="auth.html" class="nav-link" id="authLink">Login</a></li>
+                    <li>
+                        <button class="cart-btn" onclick="toggleCart()">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count">0</span>
+                        </button>
+                    </li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- About Hero -->
+    <section class="about-hero">
+        <div class="container">
+            <h1>Nossa História</h1>
+            <p>Tradição e amor em cada doce</p>
+        </div>
+    </section>
+
+    <!-- About Content -->
+    <section class="about-content">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text">
+                    <h2>A Confeitaria Doce Sabor</h2>
+                    <p>Fundada em 2014, a Confeitaria Doce Sabor nasceu do sonho de Maria Silva em compartilhar suas receitas familiares e criar momentos especiais através dos doces.</p>
+                    
+                    <p>Com mais de 10 anos de experiência, nossa confeitaria se especializou em bolos artesanais, sempre priorizando ingredientes frescos e de alta qualidade. Cada bolo é preparado com carinho e atenção aos detalhes.</p>
+                    
+                    <p>Hoje, atendemos toda a região de São Paulo, levando sabor e alegria para comemorações especiais, desde aniversários íntimos até grandes eventos corporativos.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.pexels.com/photos/6205509/pexels-photo-6205509.jpeg?auto=compress&cs=tinysrgb&w=800" 
+                         alt="Confeiteira preparando bolos artesanais na Doce Sabor">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nossa Equipe</h2>
+                <p>Profissionais apaixonados pela arte da confeitaria</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-image">
+                        <img src="https://images.pexels.com/photos/3785077/pexels-photo-3785077.jpeg?auto=compress&cs=tinysrgb&w=400" 
+                             alt="Maria Silva, fundadora da Confeitaria Doce Sabor">
+                    </div>
+                    <h3>Maria Silva</h3>
+                    <p class="member-role">Fundadora & Chef Confeiteira</p>
+                    <p>Especialista em bolos decorados com mais de 15 anos de experiência.</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-image">
+                        <img src="https://images.pexels.com/photos/3785079/pexels-photo-3785079.jpeg?auto=compress&cs=tinysrgb&w=400" 
+                             alt="João Santos, confeiteiro especialista da Doce Sabor">
+                    </div>
+                    <h3>João Santos</h3>
+                    <p class="member-role">Confeiteiro Especialista</p>
+                    <p>Responsável pelos recheios gourmet e técnicas especiais de decoração.</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-image">
+                        <img src="https://images.pexels.com/photos/3785081/pexels-photo-3785081.jpeg?auto=compress&cs=tinysrgb&w=400" 
+                             alt="Ana Costa, assistente de confeitaria da Doce Sabor">
+                    </div>
+                    <h3>Ana Costa</h3>
+                    <p class="member-role">Assistente de Confeitaria</p>
+                    <p>Cuida dos detalhes finais e do atendimento personalizado aos clientes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nossos Valores</h2>
+            </div>
+            <div class="values-grid">
+                <div class="value-item">
+                    <div class="value-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Amor pelo que fazemos</h3>
+                    <p>Cada bolo é preparado com carinho e dedicação, como se fosse para nossa própria família.</p>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Ingredientes Naturais</h3>
+                    <p>Utilizamos apenas ingredientes frescos e naturais, sem conservantes artificiais.</p>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Qualidade Premium</h3>
+                    <p>Compromisso com a excelência em cada detalhe, do sabor à apresentação.</p>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Tradição e Inovação</h3>
+                    <p>Respeitamos receitas tradicionais enquanto inovamos com novos sabores.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-cart"></i> Seu Carrinho</h3>
+            <button class="close-cart" onclick="toggleCart()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be loaded by JavaScript -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">R$ 0,00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Frete:</span>
+                    <span id="shipping">R$ 15,00</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total:</span>
+                    <span id="total">R$ 15,00</span>
+                </div>
+            </div>
+            <button class="checkout-btn" onclick="openCheckout()" id="checkoutBtn" disabled>
+                <i class="fas fa-credit-card"></i>
+                Finalizar Pedido
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-birthday-cake"></i> Doce Sabor</h3>
+                    <p>Confeitaria artesanal com mais de 10 anos de tradição em doces especiais.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <p><i class="fas fa-phone"></i> (11) 99999-9999</p>
+                    <p><i class="fas fa-envelope"></i> contato@docesabor.com.br</p>
+                    <p><i class="fas fa-map-marker-alt"></i> São Paulo, SP</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Horário de Funcionamento</h4>
+                    <p>Segunda a Sexta: 8h às 18h</p>
+                    <p>Sábado: 8h às 16h</p>
+                    <p>Domingo: Fechado</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Confeitaria Doce Sabor. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/auth.service.js"></script>
+    <script src="js/weather.service.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
