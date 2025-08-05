@@ -86,52 +86,48 @@ class WeatherUI {
 
     // Create weather section HTML
     createWeatherSection() {
-        const menuSection = document.getElementById('menu');
-        if (!menuSection) return;
+    const menuSection = document.getElementById('menu');
+    if (!menuSection) return;
 
-        // Create weather section
-        const weatherSection = document.createElement('section');
-        weatherSection.className = 'weather-suggestion';
-        weatherSection.id = 'weather-suggestion';
-        
-        weatherSection.innerHTML = `
-            <div class="container">
-                <div class="section-header">
-                    <h2>🍰 Sugestão Especial pelo Clima</h2>
-                    <p>Deixe o tempo escolher o bolo perfeito para você!</p>
-                </div>
-                <div class="weather-content" id="weatherContent">
-                    <div class="loading-weather">
-                        <div class="weather-loader">
-                            <i class="fas fa-cloud-sun fa-spin"></i>
-                        </div>
-                        <p>Verificando o clima da sua região...</p>
+    const weatherSection = document.createElement('section');
+    weatherSection.className = 'weather-suggestion';
+    weatherSection.id = 'weather-suggestion';
+    
+    weatherSection.innerHTML = `
+        <div class="container">
+            <div class="section-header">
+                <h2>🍰 Sugestão Especial pelo Clima</h2>
+                <p>Deixe o tempo escolher o bolo perfeito para você!</p>
+            </div>
+            <div class="weather-content" id="weatherContent">
+                <div class="loading-weather">
+                    <div class="weather-loader">
+                        <i class="fas fa-cloud-sun fa-spin"></i>
                     </div>
-                </div>
-                <div class="weather-controls">
-                    <div class="city-input-container" style="display: none;">
-                        <input type="text" id="cityInput" placeholder="Digite sua cidade..." class="city-input">
-                        <button onclick="weatherUI.searchCity()" class="search-city-btn">
-                            <i class="fas fa-search"></i>
-                        </button>
-                    </div>
-                    <button onclick="weatherUI.toggleCityInput()" class="change-city-btn">
-                        <i class="fas fa-map-marker-alt"></i>
-                        Alterar Cidade
-                    </button>
-                    <button onclick="weatherUI.refreshWeather()" class="refresh-weather-btn">
-                        <i class="fas fa-sync-alt"></i>
-                        Atualizar
-                    </button>
+                    <p>Verificando o clima da sua região...</p>
                 </div>
             </div>
-        `;
+            <div class="weather-controls">
+                <div class="city-input-container" style="display: none;">
+                    <input type="text" id="cityInput" placeholder="Digite seu CEP..." class="city-input">
+                    <button onclick="weatherUI.searchCity()" class="search-city-btn">
+                        <i class="fas fa-check"></i>
+                    </button>
+                </div>
+                <button onclick="weatherUI.toggleCityInput()" class="change-city-btn">
+                    <i class="fas fa-map-marker-alt"></i>
+                    Alterar Cidade
+                </button>
+            </div>
+        </div>
+    `;
 
-        // Insert before menu section
-        menuSection.parentNode.insertBefore(weatherSection, menuSection);
-        this.container = weatherSection;
-    }
+    menuSection.parentNode.insertBefore(weatherSection, menuSection);
+    this.container = weatherSection;
+}
 
+
+   
     // Load weather suggestion
     async loadWeatherSuggestion() {
         if (!weatherService) return;
@@ -292,43 +288,78 @@ class WeatherUI {
         this.hideLoading();
     }
 
-    // Toggle city input
-    toggleCityInput() {
-        const container = document.querySelector('.city-input-container');
-        const button = document.querySelector('.change-city-btn');
-        
-        if (container.style.display === 'none') {
-            container.style.display = 'flex';
-            button.innerHTML = '<i class="fas fa-times"></i> Cancelar';
-            document.getElementById('cityInput').focus();
-        } else {
+// Toggle CEP input
+// Substitua o método toggleCityInput por este:
+toggleCityInput() {
+    const container = document.querySelector('.city-input-container');
+    const button = document.querySelector('.change-city-btn');
+    
+    // Sempre mostra o campo ao clicar no botão
+    container.style.display = 'flex';
+    button.style.display = 'none'; // Esconde o botão "Alterar cidade"
+    document.getElementById('cityInput').placeholder = "Digite seu CEP...";
+    document.getElementById('cityInput').focus();
+    
+    // Adiciona evento para quando o campo perder o foco
+    document.getElementById('cityInput').addEventListener('blur', () => {
+        if (document.getElementById('cityInput').value.trim() === '') {
             container.style.display = 'none';
-            button.innerHTML = '<i class="fas fa-map-marker-alt"></i> Alterar Cidade';
-            document.getElementById('cityInput').value = '';
+            button.style.display = 'flex';
         }
+    });
+}
+
+// Search by CEP
+async searchCity() {
+    const cepInput = document.getElementById('cityInput');
+    const cep = cepInput.value.trim().replace(/\D/g, '');
+    const container = document.querySelector('.city-input-container');
+    const button = document.querySelector('.change-city-btn');
+    
+    if (!cep || cep.length !== 8) {
+        this.showNotification('Digite um CEP válido (8 dígitos)', 'error');
+        cepInput.focus();
+        return;
     }
 
-    // Search city
-    async searchCity() {
-        const cityInput = document.getElementById('cityInput');
-        const cityName = cityInput.value.trim();
+    this.showLoading();
+
+    try {
+        const address = await this.getAddressByCEP(cep);
+        if (!address || !address.localidade) {
+            throw new Error('CEP não encontrado');
+        }
         
-        if (!cityName) {
-            this.showNotification('Digite o nome de uma cidade', 'error');
-            return;
-        }
-
-        this.showLoading();
-
-        try {
-            await weatherService.getWeatherByCity(cityName);
-            this.displayWeatherSuggestion();
-            this.toggleCityInput();
-            this.showNotification(`Clima atualizado para ${cityName}!`, 'success');
-        } catch (error) {
-            this.showError(`Erro ao buscar clima para "${cityName}": ${error.message}`);
-        }
+        await weatherService.getWeatherByCity(address.localidade);
+        this.displayWeatherSuggestion();
+        
+        // Esconde o campo e mostra o botão novamente
+        container.style.display = 'none';
+        button.style.display = 'flex';
+        
+        this.showNotification(`Clima atualizado para ${address.localidade}!`, 'success');
+    } catch (error) {
+        this.showError(`Erro ao buscar CEP: ${error.message}`);
+        cepInput.focus();
     }
+}
+
+// Novo método para buscar endereço por CEP
+async getAddressByCEP(cep) {
+    try {
+        const response = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+        if (!response.ok) {
+            throw new Error('CEP não encontrado');
+        }
+        const data = await response.json();
+        if (data.erro) {
+            throw new Error('CEP não encontrado');
+        }
+        return data;
+    } catch (error) {
+        throw new Error(`Erro ao buscar CEP: ${error.message}`);
+    }
+}
 
     // Refresh weather
     async refreshWeather() {
